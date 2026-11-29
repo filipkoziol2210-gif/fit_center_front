@@ -24,13 +24,13 @@ function AdminPage({ changePage }) {
     const data = await apiJson(url, options);
     if (data?.success === false) throw new Error(data.error || "Operacja nie powiodła się.");
     return data;
-  };
+  }, []);
 
   const loadDashboard = useCallback(async () => {
     const data = await request("/api/admin/dashboard/");
     setDashboard(data);
     setHealth(await request("/api/admin/health/"));
-  };
+  }, [request]);
 
   const loadUsers = useCallback(async () => setUsers((await request("/api/admin/users/")).users || []), [request]);
   const loadExercises = useCallback(async () => setExercises((await request("/api/admin/exercises/")).exercises || []), [request]);
@@ -41,7 +41,7 @@ function AdminPage({ changePage }) {
     setError("");
     Promise.all([loadDashboard(), loadUsers(), loadExercises(), loadFoods(), loadLogs()])
       .catch(err => setError(err.message || "Nie udało się załadować panelu administratora."));
-  }, []);
+  }, [loadDashboard, loadExercises, loadFoods, loadLogs, loadUsers]);
 
   useEffect(() => {
     setSearch("");
