@@ -38,7 +38,8 @@ function RegisterPage({ changePage, setLoggedInUser, setIsAdmin }) {
       }
 
       // Backend api_register tworzy sesję zaraz po utworzeniu konta.
-      setLoggedInUser?.(normalizedEmail);\n      setIsAdmin?.(false);
+      setLoggedInUser?.(normalizedEmail);
+      setIsAdmin?.(false);
       changePage("home");
     } catch (err) {
       console.error("REGISTER ERROR:", err);
