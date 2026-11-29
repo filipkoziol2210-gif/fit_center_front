@@ -5,6 +5,20 @@ const API_BASE = "";
 let csrfToken = null;
 let csrfRequest = null;
 
+function errorMessage(value, fallback) {
+  if (typeof value === "string" && value.trim()) return value;
+  if (value && typeof value === "object") {
+    if (typeof value.error === "string") return value.error;
+    if (typeof value.detail === "string") return value.detail;
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return fallback;
+    }
+  }
+  return fallback;
+}
+
 async function ensureCsrfToken() {
   if (csrfToken) return csrfToken;
 
@@ -24,7 +38,7 @@ async function ensureCsrfToken() {
         }
 
         if (!response.ok) {
-          throw new Error(data.error || `Nie udało się pobrać CSRF (${response.status}).`);
+          throw new Error(errorMessage(data?.error, `Nie udało się pobrać CSRF (${response.status}).`));
         }
         if (!data.csrfToken) {
           throw new Error("Backend nie zwrócił tokenu CSRF. Sprawdź api_csrf w Django.");
@@ -84,7 +98,12 @@ export async function apiJson(path, options = {}) {
   }
 
   if (!response.ok) {
-    throw new Error(data.error || `Błąd serwera (${response.status}).`);
+    throw new Error(
+      errorMessage(
+        data?.error,
+        `Błąd serwera ${response.status} dla ${path}.`
+      )
+    );
   }
 
   return data;
