@@ -208,6 +208,21 @@ function HomePage({ changePage, loggedInUser, authLoading, handleLogout, isAdmin
             </button>
           </div>
 
+          {/* ADMINISTRATOR — tylko dla kont z rolą admin */}
+          {isAdmin && (
+            <div className="card admin-home-card">
+              <div className="icon">⚙️</div>
+              <h2>Administrator</h2>
+              <p>Użytkownicy i role</p>
+              <p>Ćwiczenia i produkty</p>
+              <p>Monitoring systemu</p>
+
+              <button onClick={() => changePage("admin")}>
+                Otwórz panel
+              </button>
+            </div>
+          )}
+
         </div>
       </main>
 
