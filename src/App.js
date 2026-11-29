@@ -61,6 +61,7 @@ function App() {
     try {
       await apiJson("/api/logout/", { method: "POST" });
       setLoggedInUser(null);
+      setIsAdmin(false);
       changePage("home");
     } catch (error) {
       console.error("LOGOUT ERROR:", error);
@@ -88,6 +89,7 @@ function App() {
           loggedInUser={loggedInUser}
           authLoading={authLoading}
           handleLogout={handleLogout}
+          isAdmin={isAdmin}
         />
       )}
 
@@ -132,10 +134,16 @@ function App() {
         <LoginPage
           changePage={changePage}
           setLoggedInUser={setLoggedInUser}
+          setIsAdmin={setIsAdmin}
         />
       )}
 
-      {/* ADMIN */}\n      {page === "admin" && isAdmin && (\n        <AdminPage changePage={changePage} />\n      )}\n\n      {/* REJESTRACJA */}
+      {/* ADMIN */}
+      {page === "admin" && isAdmin && (
+        <AdminPage changePage={changePage} />
+      )}
+
+      {/* REJESTRACJA */}
       {page === "register" && (
         <RegisterPage
           changePage={changePage}
