@@ -201,7 +201,20 @@ function AdminPage({ changePage }) {
   }
 
   if (!dashboard) {
-    return <main className="admin-page"><div className="admin-loading">Ładowanie panelu administratora...</div></main>;
+    return (
+      <main className="admin-page">
+        {error ? (
+          <div className="admin-alert error">
+            <strong>Nie udało się załadować panelu administratora.</strong>
+            <p>{error}</p>
+            <button onClick={() => window.location.reload()}>Odśwież</button>
+            <button onClick={() => changePage("home")}>← Strona główna</button>
+          </div>
+        ) : (
+          <div className="admin-loading">Ładowanie panelu administratora...</div>
+        )}
+      </main>
+    );
   }
 
   const s = dashboard.stats;
