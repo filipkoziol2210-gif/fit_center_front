@@ -11,6 +11,7 @@ import CaloriesPage from "./pages/CaloriesPage";
 import MealsPage from "./pages/MealsPage";
 import MacrosPage from "./pages/MacrosPage";
 import BMIPage from "./pages/BMIPage";
+import AdminPage from "./pages/AdminPage";
 
 import ExercisesPage from "./pages/ExercisesPage";
 
@@ -21,6 +22,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [page, setPage] = useState("home");
   const [loggedInUser, setLoggedInUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
   const [authError, setAuthError] = useState("");
 
@@ -31,6 +33,7 @@ function App() {
       .then(data => {
         if (!active) return;
         setLoggedInUser(data.authenticated ? data.email : null);
+        setIsAdmin(data.authenticated && data.role === "admin");
       })
       .catch(error => {
         if (!active) return;
@@ -132,7 +135,7 @@ function App() {
         />
       )}
 
-      {/* REJESTRACJA */}
+      {/* ADMIN */}\n      {page === "admin" && isAdmin && (\n        <AdminPage changePage={changePage} />\n      )}\n\n      {/* REJESTRACJA */}
       {page === "register" && (
         <RegisterPage
           changePage={changePage}
@@ -148,7 +151,7 @@ function App() {
    STRONA GŁÓWNA
 ========================= */
 
-function HomePage({ changePage, loggedInUser, authLoading, handleLogout }) {
+function HomePage({ changePage, loggedInUser, authLoading, handleLogout, isAdmin }) {
   return (
     <>
       <main>
