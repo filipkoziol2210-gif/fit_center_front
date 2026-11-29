@@ -2,7 +2,7 @@ import { useState } from "react";
 import logo from "../ikonka.png";
 import { apiJson, jsonBody } from "../api";
 
-function RegisterPage({ changePage, setLoggedInUser }) {
+function RegisterPage({ changePage, setLoggedInUser, setIsAdmin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,7 +38,7 @@ function RegisterPage({ changePage, setLoggedInUser }) {
       }
 
       // Backend api_register tworzy sesję zaraz po utworzeniu konta.
-      setLoggedInUser?.(normalizedEmail);
+      setLoggedInUser?.(normalizedEmail);\n      setIsAdmin?.(false);
       changePage("home");
     } catch (err) {
       console.error("REGISTER ERROR:", err);
