@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import logo from "../ikonka.png";
 import { apiJson, jsonBody } from "../api";
 
@@ -20,22 +20,22 @@ function AdminPage({ changePage }) {
   const [foodForm, setFoodForm] = useState(emptyFood);
   const [saving, setSaving] = useState(false);
 
-  const request = async (url, options) => {
+  const request = useCallback(async (url, options) => {
     const data = await apiJson(url, options);
     if (data?.success === false) throw new Error(data.error || "Operacja nie powiodła się.");
     return data;
   };
 
-  const loadDashboard = async () => {
+  const loadDashboard = useCallback(async () => {
     const data = await request("/api/admin/dashboard/");
     setDashboard(data);
     setHealth(await request("/api/admin/health/"));
   };
 
-  const loadUsers = async () => setUsers((await request("/api/admin/users/")).users || []);
-  const loadExercises = async () => setExercises((await request("/api/admin/exercises/")).exercises || []);
-  const loadFoods = async () => setFoods((await request("/api/admin/foods/")).foods || []);
-  const loadLogs = async () => setLogs((await request("/api/admin/logs/")).logs || []);
+  const loadUsers = useCallback(async () => setUsers((await request("/api/admin/users/")).users || []), [request]);
+  const loadExercises = useCallback(async () => setExercises((await request("/api/admin/exercises/")).exercises || []), [request]);
+  const loadFoods = useCallback(async () => setFoods((await request("/api/admin/foods/")).foods || []), [request]);
+  const loadLogs = useCallback(async () => setLogs((await request("/api/admin/logs/")).logs || []), [request]);
 
   useEffect(() => {
     setError("");
@@ -50,7 +50,7 @@ function AdminPage({ changePage }) {
     if (tab === "exercises") loadExercises().catch(err => setError(err.message));
     if (tab === "foods") loadFoods().catch(err => setError(err.message));
     if (tab === "logs") loadLogs().catch(err => setError(err.message));
-  }, [tab]);
+  }, [tab, loadDashboard, loadExercises, loadFoods, loadLogs, loadUsers]);
 
   const filteredUsers = useMemo(() => {
     const q = search.toLowerCase().trim();
