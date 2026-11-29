@@ -26,7 +26,8 @@ function LoginPage({ changePage, setLoggedInUser, setIsAdmin }) {
         throw new Error(data.error || "Logowanie nie powiodło się.");
       }
 
-      setLoggedInUser(normalizedEmail);\n      setIsAdmin(data.role === "admin");
+      setLoggedInUser(normalizedEmail);
+      setIsAdmin(data.role === "admin");
       changePage("home");
     } catch (err) {
       console.error("LOGIN ERROR:", err);
