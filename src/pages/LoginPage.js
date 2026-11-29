@@ -2,7 +2,7 @@ import { useState } from "react";
 import logo from "../ikonka.png";
 import { apiJson, jsonBody } from "../api";
 
-function LoginPage({ changePage, setLoggedInUser }) {
+function LoginPage({ changePage, setLoggedInUser, setIsAdmin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -26,7 +26,7 @@ function LoginPage({ changePage, setLoggedInUser }) {
         throw new Error(data.error || "Logowanie nie powiodło się.");
       }
 
-      setLoggedInUser(normalizedEmail);
+      setLoggedInUser(normalizedEmail);\n      setIsAdmin(data.role === "admin");
       changePage("home");
     } catch (err) {
       console.error("LOGIN ERROR:", err);
