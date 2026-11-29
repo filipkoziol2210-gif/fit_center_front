@@ -60,6 +60,30 @@
     {
       "source": "/api/session/",
       "destination": "/api/proxy?_proxyPath=session"
+    },
+    {
+      "source": "/api/admin/dashboard/",
+      "destination": "/api/proxy?_proxyPath=admin/dashboard"
+    },
+    {
+      "source": "/api/admin/users/",
+      "destination": "/api/proxy?_proxyPath=admin/users"
+    },
+    {
+      "source": "/api/admin/exercises/",
+      "destination": "/api/proxy?_proxyPath=admin/exercises"
+    },
+    {
+      "source": "/api/admin/foods/",
+      "destination": "/api/proxy?_proxyPath=admin/foods"
+    },
+    {
+      "source": "/api/admin/logs/",
+      "destination": "/api/proxy?_proxyPath=admin/logs"
+    },
+    {
+      "source": "/api/admin/health/",
+      "destination": "/api/proxy?_proxyPath=admin/health"
     }
   ]
 }
