@@ -281,8 +281,8 @@ function AdminPage({ changePage }) {
           </div>
 
           <section className="admin-panel">
-            <div className="admin-panel-title"><div><span>SYSTEM</span><h2>Ostatnia aktywność administracyjna</h2></div><button onClick={() => setTab("logs")}>Pełne logi</button></div>
-            <LogTable logs={dashboard.logs} />
+            <div className="admin-panel-title"><div><span>SYSTEM</span><h2>Ostatnia aktywność administracyjna</h2></div></div>
+            <Empty text="Brak aktywności administracyjnej." />
           </section>
         </>
       )}
