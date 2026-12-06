@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import logo from "../ikonka.png";
 import { apiJson, jsonBody } from "../api";
 
@@ -12,6 +12,7 @@ function LoginPage({ changePage, setLoggedInUser, setIsAdmin }) {
   const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
 
   const googleButtonRef = useRef(null);
+  const googleSubmittingRef = useRef(false);
 
   // Zwykłe logowanie - pozostaje bez zmian
   async function handleLogin(event) {
@@ -45,24 +46,20 @@ function LoginPage({ changePage, setLoggedInUser, setIsAdmin }) {
   }
 
   // Obsługa odpowiedzi Google
-  async function handleGoogleResponse(response) {
-    if (isGoogleSubmitting) return;
-
+  const handleGoogleResponse = useCallback(async (response) => {
+    if (googleSubmittingRef.current) return;
+    googleSubmittingRef.current = true;
     setGoogleError("");
     setIsGoogleSubmitting(true);
 
     try {
       const data = await apiJson("/api/google-login/", {
         method: "POST",
-        ...jsonBody({
-          credential: response.credential,
-        }),
+        ...jsonBody({ credential: response.credential }),
       });
 
       if (!data.success) {
-        throw new Error(
-          data.error || "Logowanie przez Google nie powiodło się."
-        );
+        throw new Error(data.error || "Logowanie przez Google nie powiodło się.");
       }
 
       setLoggedInUser(data.email);
@@ -70,13 +67,12 @@ function LoginPage({ changePage, setLoggedInUser, setIsAdmin }) {
       changePage("home");
     } catch (err) {
       console.error("GOOGLE LOGIN ERROR:", err);
-      setGoogleError(
-        err.message || "Nie udało się zalogować przez Google."
-      );
+      setGoogleError(err.message || "Nie udało się zalogować przez Google.");
     } finally {
+      googleSubmittingRef.current = false;
       setIsGoogleSubmitting(false);
     }
-  }
+  }, [changePage, setIsAdmin, setLoggedInUser]);
 
   // Inicjalizacja oficjalnego przycisku Google
   useEffect(() => {
