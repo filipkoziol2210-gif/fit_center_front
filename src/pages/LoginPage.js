@@ -127,18 +127,24 @@ function LoginPage({ changePage, setLoggedInUser, setIsAdmin }) {
         document.head.appendChild(script);
       }
 
-      script.addEventListener("load", initializeGoogle);
-      script.addEventListener("error", () => {
+      const handleScriptError = () => {
         if (!cancelled) {
           setGoogleError("Nie udało się załadować logowania Google.");
         }
-      });
+      };
+      script.addEventListener("load", initializeGoogle);
+      script.addEventListener("error", handleScriptError);
+
+      return () => {
+        script.removeEventListener("load", initializeGoogle);
+        script.removeEventListener("error", handleScriptError);
+      };
     }
 
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [handleGoogleResponse]);
 
   return (
     <main className="login-page">
