@@ -6,6 +6,10 @@
       "destination": "/api/proxy?_proxyPath=csrf"
     },
     {
+      "source": "/api/google-login/",
+      "destination": "/api/proxy?_proxyPath=google-login"
+    },
+    {
       "source": "/api/login/",
       "destination": "/api/proxy?_proxyPath=login"
     },
